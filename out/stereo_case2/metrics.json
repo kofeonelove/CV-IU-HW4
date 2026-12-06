@@ -1,0 +1,15 @@
+{
+  "valid_pixels": 16320,
+  "coverage_pct": 100.0,
+  "bad2_pct": 0.0,
+  "rmse_px": 0.01791572258684599,
+  "fx_px": 520.0,
+  "baseline_m": 0.12,
+  "doffs_px": 0.0,
+  "depth_median_m": 5.2,
+  "gt_depth_median_m": 5.2,
+  "depth_mae_m": 0.0021741776684139013,
+  "depth_max_err_m": 0.05360824742268111,
+  "gt_min_m": 5.2,
+  "gt_max_m": 5.2
+}

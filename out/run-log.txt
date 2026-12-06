@@ -1,0 +1,38 @@
+HW4 run log — 2026-11-30
+Windows 11, 12th Gen Intel Core i5-12500H
+Python 3.11.9, OpenCV 4.14.0, NumPy 2.4.6
+
+python -m pytest tests -q
+16 passed
+
+Каталог: homeworks/hw4-calib3d (sample_data/ лежит рядом с calib3d.py)
+
+python calib3d.py calibrate --observations sample_data/case1/observations.npz -o out/case1/calibration_observations.json
+  rms_before = 0.0408807415 px, rms_after = 0.0408807415 px, поз = 20
+python calib3d.py calibrate --images sample_data/case1/boards --columns 7 --rows 5 --square-m 0.03 -o out/case1/calibration_from_images.json
+  rms = 0.2673296571 px, найдено 20/20, K = 512.685/517.528/315.272/242.849
+python calib3d.py calibrate --observations sample_data/case2/observations.npz -o out/case2/calibration_observations.json
+  rms = 0.0410174729 px, поз = 20
+python calib3d.py calibrate --observations sample_data/case3/observations.npz -o out/case3/calibration_observations.json
+  rms = 0.0410178508 px, поз = 20
+
+python calib3d.py pose sample_data/case1/boards/00.png --calibration out/case1/calibration_from_images.json -o out/case1/pose.json
+  ||t|| = 0.6942744585 м, reprojection_rms = 0.2677778300 px
+python calib3d.py measure sample_data/case1/measure.json
+  length = 0.1200000000 м, relative_error = 9.2518585385e-14 %
+python calib3d.py measure sample_data/case2/measure.json
+  length = 0.1200000000 м, relative_error = 9.2518585385e-14 %
+python calib3d.py measure sample_data/case3/measure.json
+  length = 0.1200000000 м, relative_error = 9.2518585385e-14 %
+
+python calib3d.py stereo sample_data/case1 -o out/stereo_case1
+  bad2 = 0.0 %, RMSE = 0.0172208900 px, coverage = 100.0 %, Z_med = 6.24 м
+python calib3d.py stereo sample_data/case2 -o out/stereo_case2
+  bad2 = 0.0 %, RMSE = 0.0179157226 px, coverage = 100.0 %, Z_med = 5.20 м
+python calib3d.py stereo sample_data/case3 -o out/stereo_case3
+  bad2 = 0.0 %, RMSE = 0.0176668343 px, coverage = 100.0 %, Z_med = 7.80 м
+
+Дополнительно: перебор SGBM (numDisparities 16/32/64/128, blockSize 3/5/7/9,
+P1/P2 100/400, 200/800, 400/1600, 800/3200) и таблица чувствительности —
+out/summary.json; сводные метрики каждого стереопримера — out/stereo_case*/metrics.json.
+Облака: out/stereo_case1/cloud.ply (21425 вершин), case2 (21417), case3 (21447).
